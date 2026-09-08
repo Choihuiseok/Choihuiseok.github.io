@@ -422,25 +422,33 @@
 
         #ppt-nav { 
             position: absolute; 
-            top: 24px; 
+            top: 16px; 
             display: flex; 
-            gap: 50px; 
-            background: rgba(16,24,40,0.9); 
-            padding: 15px 50px; 
+            align-items: center;
+            justify-content: center;
+            gap: 34px; 
+            background: rgba(16,24,40,0.94); 
+            padding: 10px 32px; 
             border-radius: 100px; 
-            border: 1px solid rgba(16,24,40,0.18); 
+            border: 1px solid rgba(255,255,255,0.10); 
             z-index: 2;
-            box-shadow: 0 16px 40px rgba(16,24,40,0.18);
+            box-shadow: 0 12px 32px rgba(16,24,40,0.22);
             backdrop-filter: blur(14px);
         }
 
         .nav-btn { 
-            font-size: 2.5rem; 
+            font-size: 2rem; 
+            line-height: 1;
             font-weight: 900; 
             cursor: pointer; 
             opacity: 0.34; 
             transition: 0.3s; 
             color: #ffffff;
+            width: 34px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .nav-btn.active { 
@@ -454,13 +462,14 @@
         .ppt-container { 
             width: 96%; 
             max-width: 1500px; 
-            height: calc(100vh - 220px); 
-            min-height: 520px;
+            height: calc(100vh - 150px); 
+            min-height: 0;
             display: flex; 
             align-items: center; 
             justify-content: center; 
             position: relative; 
-            margin-top: 128px;
+            margin-top: 92px;
+            margin-bottom: 58px;
         }
 
         .slide { 
@@ -482,20 +491,22 @@
 
         /* PPT 1단계: 질문 */
         .slide-q-huge { 
-            font-size: 11.8rem; 
+            font-size: clamp(5.8rem, 10vw, 8.2rem); 
             font-weight: 900; 
             color: var(--point-yellow); 
-            line-height: 0.9; 
-            margin-bottom: 28px; 
+            line-height: 0.78; 
+            margin-bottom: 18px; 
             text-shadow: 4px 4px 0 var(--midnight-navy), 0 18px 50px rgba(255,235,0,0.45);
+            flex: 0 0 auto;
         }
 
         .slide-q-title { 
-            font-size: 3.05rem; 
+            font-size: clamp(2rem, 3.2vw, 2.85rem); 
             font-weight: 900; 
             text-align: center; 
             word-break: keep-all; 
-            letter-spacing: -1.2px;
+            letter-spacing: -1.5px;
+            line-height: 1.2;
             color: var(--midnight-navy);
         }
 
@@ -504,12 +515,13 @@
             max-width: 1180px;
             height: 100%;
             min-height: 0;
-            padding: 46px 68px 58px;
+            padding: 46px 72px 48px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             position: relative;
+            overflow: hidden;
         }
 
         .question-slide-inner::before {
@@ -526,11 +538,11 @@
         }
 
         .slide-q-description {
-            max-width: 980px;
-            margin-top: 28px;
+            max-width: 1040px;
+            margin-top: 20px;
             padding: 0 8px;
-            font-size: 1.22rem;
-            line-height: 1.75;
+            font-size: clamp(0.96rem, 1.35vw, 1.12rem);
+            line-height: 1.55;
             font-weight: 750;
             text-align: center;
             color: #344054;
@@ -541,23 +553,23 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
-            gap: 10px;
-            margin-top: 30px;
-            max-width: 980px;
-            padding: 0 20px;
+            gap: 8px;
+            margin-top: 20px;
+            max-width: 1040px;
+            padding: 0 12px;
         }
 
         .slide-q-keywords span {
             display: inline-block;
-            padding: 9px 15px;
+            padding: 7px 13px;
             border-radius: 999px;
             background: var(--midnight-navy);
             border: 1px solid rgba(16,24,40,0.12);
             color: var(--point-yellow);
-            font-size: 0.88rem;
+            font-size: 0.8rem;
             font-weight: 900;
             white-space: nowrap;
-            box-shadow: 0 8px 22px rgba(16,24,40,0.16);
+            box-shadow: 0 6px 16px rgba(16,24,40,0.14);
         }
 
         /* PPT 2단계: 실행 화살표 스크롤형 */
@@ -700,12 +712,12 @@
         .ppt-slide-skill-box {
             width: 100%;
             max-width: 780px;
-            margin-top: 24px;
-            padding: 16px 18px;
+            margin-top: 14px;
+            padding: 10px 14px;
             background: rgba(255, 255, 255, 0.92);
             border: 1px solid rgba(16,24,40,0.10);
-            border-radius: 20px;
-            box-shadow: 0 14px 32px rgba(16,24,40,0.10);
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(16,24,40,0.08);
         }
 
         .ppt-slide-skill-box strong {
@@ -981,6 +993,53 @@
             height: 300px;
             object-fit: cover;
         }
+
+        @media (max-height: 760px) and (min-width: 1001px) {
+            #ppt-nav {
+                top: 10px;
+                padding: 8px 28px;
+                gap: 28px;
+            }
+
+            .ppt-container {
+                height: calc(100vh - 120px);
+                margin-top: 68px;
+                margin-bottom: 42px;
+            }
+
+            .question-slide-inner {
+                padding: 32px 60px 38px;
+            }
+
+            .slide-q-huge {
+                font-size: 6.2rem;
+                margin-bottom: 12px;
+            }
+
+            .slide-q-title {
+                font-size: 2.35rem;
+            }
+
+            .slide-q-description {
+                font-size: 1rem;
+                line-height: 1.48;
+                margin-top: 14px;
+            }
+
+            .slide-q-keywords {
+                margin-top: 14px;
+            }
+
+            .ppt-slide-skill-box {
+                margin-top: 10px;
+                padding: 8px 12px;
+            }
+
+            #ppt-step-label {
+                bottom: 8px;
+            }
+        }
+
 
         @media (max-width: 1000px) {
             .analysis-pipeline {
@@ -1374,7 +1433,7 @@
         #ppt-step-label {
             position: absolute;
             left: 50%;
-            bottom: 24px;
+            bottom: 12px;
             transform: translateX(-50%);
             color: white;
             font-size: 0.95rem;
@@ -1727,9 +1786,10 @@
 
             .ppt-container {
                 width: 100%;
-                height: calc(100vh - 190px);
-                min-height: 500px;
-                margin-top: 104px;
+                height: calc(100vh - 140px);
+                min-height: 0;
+                margin-top: 78px;
+                margin-bottom: 52px;
             }
 
             .ppt-process-wrap,
@@ -1748,23 +1808,25 @@
             }
 
             .slide-q-huge {
-                font-size: 8.5rem;
+                font-size: 6.8rem;
+                margin-bottom: 14px;
             }
 
             .slide-q-title {
-                font-size: 2.05rem;
+                font-size: 2rem;
+                line-height: 1.2;
             }
 
             .slide-q-description {
-                font-size: 0.98rem;
-                line-height: 1.65;
-                margin-top: 20px;
+                font-size: 0.94rem;
+                line-height: 1.55;
+                margin-top: 16px;
             }
 
             .slide-q-keywords {
-                margin-top: 22px;
-                gap: 8px;
-                padding: 0 6px;
+                margin-top: 16px;
+                gap: 7px;
+                padding: 0 4px;
             }
 
             .slide-q-keywords span {
